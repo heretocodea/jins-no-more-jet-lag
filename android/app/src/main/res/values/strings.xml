@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jin\'s No-more-jet-lag</string>
+    <string name="departure_time">Departure: %1$s</string>
+    <string name="departure_date">Departure date: %1$s</string>
+    <string name="invalid_sleep_window">Choose a sleep window of 6–10 hours. Your previous schedule stays active.</string>
+</resources>

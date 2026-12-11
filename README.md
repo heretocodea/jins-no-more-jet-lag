@@ -4,6 +4,10 @@ A native SwiftUI jet-lag planning app for iPhone and iPad. iOS 17+, Xcode 15 or 
 
 The app's display name and visible branding are **Jin's No-more-jet-lag**. Internal project, scheme, bundle identifiers, and storage keys retain `Daybreak` to preserve compatibility with existing saved trips.
 
+## Android version
+
+The native Android app is in [`android/`](android/). Open that folder in Android Studio. It supports Android 8.0+ and includes a Gradle wrapper, planning tests, and Android framework UI tests. See the [Android setup guide](android/README.md) for building and installing its APK.
+
 ## Run in Xcode
 
 1. Open `Daybreak.xcodeproj` on a Mac.
