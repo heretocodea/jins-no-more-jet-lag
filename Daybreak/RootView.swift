@@ -33,7 +33,7 @@ struct PlanView: View {
             VStack(alignment: .leading, spacing: 24) {
                 HStack {
                     Label("Jin's No-more-jet-lag", systemImage: "sun.horizon.fill")
-                        .font(.system(size: 20, weight: .semibold, design: .rounded)).foregroundStyle(Theme.lime)
+                        .font(.system(size: 20, weight: .semibold, design: .rounded)).foregroundStyle(Theme.accent)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
                     Button { addingTrip = true } label: {
@@ -48,6 +48,7 @@ struct PlanView: View {
                 }
             }.padding(22)
         }
+        .foregroundStyle(Theme.text)
         .background(Theme.background).toolbar(.hidden, for: .navigationBar)
         .onChange(of: store.selectedTrip?.id) { _, _ in selectedDay = 0 }
     }
@@ -60,12 +61,12 @@ struct PlanView: View {
             Text("Find your rhythm before you arrive. A little light, a little rest, a more thoughtful journey.")
                 .font(.title3).foregroundStyle(Theme.muted)
             ZStack {
-                Circle().stroke(Theme.lime.opacity(0.12), lineWidth: 1).frame(width: 240, height: 240)
-                Circle().stroke(Theme.lime.opacity(0.2), lineWidth: 1).frame(width: 185, height: 185)
-                Circle().fill(Theme.lime).frame(width: 112, height: 112)
-                    .shadow(color: Theme.lime.opacity(0.15), radius: 40)
+                Circle().stroke(Theme.accent.opacity(0.12), lineWidth: 1).frame(width: 240, height: 240)
+                Circle().stroke(Theme.accent.opacity(0.2), lineWidth: 1).frame(width: 185, height: 185)
+                Circle().fill(Theme.peach).frame(width: 112, height: 112)
+                    .shadow(color: Theme.rose.opacity(0.12), radius: 40)
                 Image(systemName: "airplane").font(.system(size: 36)).rotationEffect(.degrees(-30))
-                    .foregroundStyle(Theme.background)
+                    .foregroundStyle(Theme.accent)
             }.frame(maxWidth: .infinity).padding(.vertical, 12).accessibilityHidden(true)
             PrimaryButton(title: "Plan your first trip", icon: "arrow.up.right") { addingTrip = true }
             HStack(alignment: .top, spacing: 18) {
@@ -78,7 +79,7 @@ struct PlanView: View {
     }
     private func feature(_ icon: String, _ title: String) -> some View {
         VStack(spacing: 10) {
-            Image(systemName: icon).foregroundStyle(Theme.lime)
+            Image(systemName: icon).foregroundStyle(Theme.accent)
             Text(title).font(.caption).foregroundStyle(Theme.muted)
         }.frame(maxWidth: .infinity)
     }
@@ -100,12 +101,12 @@ struct PlanView: View {
                     Button(item.name) { store.selectedTripID = item.id }
                 }
             } label: {
-                Label(trip.name, systemImage: "chevron.down").font(.subheadline).foregroundStyle(Theme.lime)
+                Label(trip.name, systemImage: "chevron.down").font(.subheadline).foregroundStyle(Theme.accent)
             }
         }
         FlightSummary(flight: trip.flight)
         HStack(spacing: 10) {
-            Image(systemName: "globe.europe.africa.fill").foregroundStyle(Theme.lime)
+            Image(systemName: "globe.europe.africa.fill").foregroundStyle(Theme.accent)
             Text(abs(shift) < 0.5 ? "No time shift. Keep your routine." :
                  "\(abs(shift).formatted(.number.precision(.fractionLength(0...1))))h \(shift >= 0 ? "eastward" : "westward") shift · one day at a time")
                 .font(.caption).foregroundStyle(Theme.muted)
@@ -122,8 +123,8 @@ struct PlanView: View {
                             Text(LocalTime.date(item.date, in: item.timeZone, format: "EEE")).font(.caption2)
                         }
                         .frame(width: 66).padding(.vertical, 14)
-                        .foregroundStyle(selectedDay == item.offset ? Theme.background : Theme.muted)
-                        .background(selectedDay == item.offset ? Theme.lime : Theme.card, in: RoundedRectangle(cornerRadius: 18))
+                        .foregroundStyle(selectedDay == item.offset ? Theme.onAccent : Theme.muted)
+                        .background(selectedDay == item.offset ? Theme.accent : Theme.card, in: RoundedRectangle(cornerRadius: 18))
                     }.buttonStyle(.plain)
                         .accessibilityLabel("\(item.phase), \(LocalTime.date(item.date, in: item.timeZone))")
                         .accessibilityAddTraits(selectedDay == item.offset ? .isSelected : [])
@@ -142,13 +143,13 @@ struct PlanView: View {
         if day.offset == 0 {
             Label("Travel comes first. Follow airline instructions, and skip steps that conflict with your flight or safe travel.", systemImage: "airplane")
                 .font(.caption).foregroundStyle(Theme.muted)
-                .padding(16).background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
+                .padding(16).background(Theme.peach, in: RoundedRectangle(cornerRadius: 16))
         }
         VStack(spacing: 12) {
             ForEach(day.advice) { advice in AdviceCard(advice: advice, timeZone: day.timeZone) }
         }
         HStack(spacing: 8) {
-            Image(systemName: "slider.horizontal.3").foregroundStyle(Theme.lime)
+            Image(systemName: "slider.horizontal.3").foregroundStyle(Theme.accent)
             Text("Made for your sleep rhythm. Fine-tune it in You.")
                 .font(.caption).foregroundStyle(Theme.muted)
         }
@@ -165,11 +166,11 @@ struct AdviceCard: View {
             HStack(alignment: .top, spacing: 14) {
                 Image(systemName: advice.kind.icon).font(.title3)
                     .foregroundStyle(advice.kind.color).frame(width: 44, height: 44)
-                    .background(advice.kind.color.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+                    .background(advice.kind.surface, in: RoundedRectangle(cornerRadius: 14))
                 VStack(alignment: .leading, spacing: 7) {
                     Text(timeRange).font(.system(size: 11, weight: .medium, design: .monospaced))
                         .foregroundStyle(Theme.muted)
-                    Text(advice.kind.title).font(.headline).foregroundStyle(.white)
+                    Text(advice.kind.title).font(.headline).foregroundStyle(Theme.text)
                     if expanded {
                         Text(advice.kind.detail).font(.subheadline).foregroundStyle(Theme.muted)
                             .fixedSize(horizontal: false, vertical: true)
@@ -225,7 +226,8 @@ struct TripsView: View {
                 }
                 PrimaryButton(title: "Add a trip", icon: "plus") { addingTrip = true }
             }.padding(22)
-        }.background(Theme.background).navigationTitle("Trips").navigationBarTitleDisplayMode(.inline)
+        }.foregroundStyle(Theme.text)
+            .background(Theme.background).navigationTitle("Trips").navigationBarTitleDisplayMode(.inline)
             .confirmationDialog("Delete this trip?", isPresented: Binding(
                 get: { deleting != nil }, set: { if !$0 { deleting = nil } }
             ), titleVisibility: .visible) {

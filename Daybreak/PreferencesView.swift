@@ -31,7 +31,7 @@ struct PreferencesView: View {
                     }
                     if !validSleep {
                         Text("Choose a sleep window of 6–10 hours. Your previous schedule stays active until you save.")
-                            .font(.caption).foregroundStyle(.orange)
+                            .font(.caption).foregroundStyle(Theme.terracotta)
                     }
                     Button {
                         var preferences = store.preferences
@@ -40,7 +40,7 @@ struct PreferencesView: View {
                         store.preferences = preferences
                     } label: {
                         Text(editingSleep ? "Save sleep schedule" : "Sleep schedule saved")
-                            .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.lime)
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
                     }.disabled(!validSleep || !editingSleep)
                     Divider()
                     Picker("Body clock", selection: $store.preferences.chronotype) {
@@ -78,6 +78,7 @@ struct PreferencesView: View {
                     .tracking(2).foregroundStyle(Theme.muted).frame(maxWidth: .infinity).padding(.vertical, 12)
             }.padding(22)
         }
+        .foregroundStyle(Theme.text)
         .background(Theme.background).navigationTitle("You").navigationBarTitleDisplayMode(.inline)
         .onAppear {
             bedtime = store.preferences.bedtime
@@ -91,7 +92,7 @@ struct PreferencesView: View {
                 ForEach(0..<48) { value in
                     Text(hourLabel(Double(value) / 2)).tag(Double(value) / 2)
                 }
-            }.labelsHidden().tint(Theme.lime)
+            }.labelsHidden().tint(Theme.accent)
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
     private func hourLabel(_ hour: Double) -> String {

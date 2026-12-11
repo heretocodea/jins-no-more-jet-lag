@@ -1,19 +1,34 @@
 import SwiftUI
 
 enum Theme {
-    static let background = Color(red: 0.035, green: 0.075, blue: 0.095)
-    static let card = Color(red: 0.075, green: 0.13, blue: 0.15)
-    static let lime = Color(red: 0.82, green: 0.96, blue: 0.49)
-    static let muted = Color(red: 0.65, green: 0.73, blue: 0.73)
-    static let blue = Color(red: 0.54, green: 0.72, blue: 0.98)
+    static let background = Color(red: 0.99, green: 0.97, blue: 0.95)
+    static let card = Color(red: 1.0, green: 0.99, blue: 0.98)
+    static let accent = Color(red: 0.43, green: 0.24, blue: 0.68)
+    static let onAccent = Color.white
+    static let text = Color(red: 0.19, green: 0.14, blue: 0.24)
+    static let muted = Color(red: 0.43, green: 0.38, blue: 0.46)
+    static let amber = Color(red: 0.59, green: 0.32, blue: 0.07)
+    static let terracotta = Color(red: 0.61, green: 0.29, blue: 0.18)
+    static let rose = Color(red: 0.60, green: 0.25, blue: 0.36)
+    static let lavender = Color(red: 0.94, green: 0.90, blue: 0.98)
+    static let peach = Color(red: 0.99, green: 0.89, blue: 0.82)
+    static let blush = Color(red: 0.99, green: 0.90, blue: 0.92)
 }
 
 extension AdviceKind {
     var color: Color {
         switch self {
-        case .brightLight, .someLight: return Theme.lime
-        case .avoidLight, .sleep, .nap, .optionalNap: return Theme.blue
-        case .caffeine, .melatonin: return Color(red: 0.94, green: 0.73, blue: 0.56)
+        case .brightLight, .someLight: return Theme.amber
+        case .avoidLight, .sleep, .nap, .optionalNap: return Theme.accent
+        case .caffeine: return Theme.terracotta
+        case .melatonin: return Theme.rose
+        }
+    }
+    var surface: Color {
+        switch self {
+        case .brightLight, .someLight, .caffeine: return Theme.peach
+        case .avoidLight, .sleep, .nap, .optionalNap: return Theme.lavender
+        case .melatonin: return Theme.blush
         }
     }
 }
@@ -34,7 +49,7 @@ struct PrimaryButton: View {
         Button(action: action) {
             Label(title, systemImage: icon)
                 .font(.headline).frame(maxWidth: .infinity).padding(18)
-                .foregroundStyle(Theme.background).background(Theme.lime, in: RoundedRectangle(cornerRadius: 18))
+                .foregroundStyle(Theme.onAccent).background(Theme.accent, in: RoundedRectangle(cornerRadius: 18))
         }
         .buttonStyle(.plain)
     }
@@ -53,7 +68,7 @@ struct FlightSummary: View {
                 airport(flight.origin, date: flight.departure)
                 Spacer()
                 VStack(spacing: 6) {
-                    Image(systemName: "airplane").foregroundStyle(Theme.lime)
+                    Image(systemName: "airplane").foregroundStyle(Theme.accent)
                     Rectangle().fill(Theme.muted.opacity(0.3)).frame(width: 45, height: 1)
                 }
                 Spacer()
@@ -65,6 +80,7 @@ struct FlightSummary: View {
                 Text(LocalTime.date(flight.arrival, in: flight.destination.timeZone))
             }.font(.caption).foregroundStyle(Theme.muted)
         }
+        .foregroundStyle(Theme.text)
         .padding(20).background(Theme.card, in: RoundedRectangle(cornerRadius: 24))
     }
     private func airport(_ airport: Airport, date: Date) -> some View {

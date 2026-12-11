@@ -8,8 +8,8 @@ struct DaybreakApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(store)
-                .preferredColorScheme(.dark)
-                .tint(Theme.lime)
+                .preferredColorScheme(.light)
+                .tint(Theme.accent)
         }
     }
 }

@@ -21,7 +21,7 @@ xcodebuild -project Daybreak.xcodeproj -scheme Daybreak \
 
 ## Features
 
-- Dark, native three-tab interface: My plan, Trips, and You.
+- Light, native three-tab interface with purple accents, warm cream backgrounds, and peach, lavender, and rose highlights: My plan, Trips, and You.
 - Search fictional sample flights by route, date, and optional flight number across 12 airports. Select a result and name your trip.
 - Enter real flights manually using departure and arrival times in each airport's local time zone. Arrival dates and elapsed flight duration are validated.
 - Save multiple trips, switch between their plans, and delete with confirmation.
@@ -58,6 +58,8 @@ All preferences apply globally to saved trips. Sleep-time edits require Save; su
 
 The project was created in a Linux environment without Swift, Xcode, or an iOS simulator. All 9 Swift files passed tree-sitter grammar parsing. All 48 Xcode project objects and source references, shared scheme XML, privacy manifest, asset catalogs, and the opaque 1024 × 1024 app icon passed structural checks. These checks are not Swift type checking. **Compilation, execution of the 17 XCTest tests, and real UI behavior must be verified on a Mac**.
 
+The light-theme update passed grammar parsing for all five changed Swift files, theme-reference checks, icon checks, and whitespace checks. Fifteen explicit text/icon and background color pairs passed a 4.5:1 contrast check; the lowest measured ratio was 4.71:1. Simulator appearance and interaction testing remain unverified.
+
 The XCTest target covers route direction, half-hour offsets, different DST dates, date-line crossings, plan dates and zones, all advice categories, independent toggles, overnight and daytime sleep, all airport pairs, caffeine cutoff, chronotype changes, spring-forward time resolution, sample search, persistence, deletion, and corrupt storage.
 
 ### Simulator acceptance checklist
@@ -71,3 +73,4 @@ The XCTest target covers route direction, half-hour offsets, different DST dates
 - Add a second trip, switch plans from My plan and Trips, force quit, and reopen to verify persistence.
 - Cancel deletion, then confirm it. Remove the final trip and verify the welcome state returns.
 - Test large text, VoiceOver, landscape, iPad, and an international date-line trip.
+- Verify the light theme on all three tabs, trip-entry sheets, pickers, selected day buttons, and expanded advice cards. Device dark mode must not change the app's light appearance.

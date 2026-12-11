@@ -31,6 +31,7 @@ struct AddTripView: View {
                     }
                 }.padding(22)
             }
+            .foregroundStyle(Theme.text)
             .background(Theme.background)
             .navigationTitle("New trip").navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -69,7 +70,7 @@ struct AddTripView: View {
                         .textInputAutocapitalization(.characters).autocorrectionDisabled()
                 }
             }.padding(20).background(Theme.card, in: RoundedRectangle(cornerRadius: 20))
-            if let error { Text(error).font(.caption).foregroundStyle(.orange) }
+            if let error { Text(error).font(.caption).foregroundStyle(Theme.terracotta) }
             PrimaryButton(title: manual ? "Continue" : "Search sample flights",
                           icon: manual ? "arrow.right" : "magnifyingglass") {
                 error = nil
@@ -107,7 +108,7 @@ struct AddTripView: View {
                             VStack(alignment: .leading, spacing: 8) {
                                 FlightSummary(flight: flight)
                                 Label("Select \(flight.number)", systemImage: "arrow.right")
-                                    .font(.caption.weight(.semibold)).foregroundStyle(Theme.lime).padding(.leading, 8)
+                                    .font(.caption.weight(.semibold)).foregroundStyle(Theme.accent).padding(.leading, 8)
                             }
                         }.buttonStyle(.plain)
                     }
@@ -124,7 +125,7 @@ struct AddTripView: View {
     private func airportPicker(_ label: String, selection: Binding<Airport>) -> some View {
         Picker(label, selection: selection) {
             ForEach(Airport.all) { airport in Text(airport.label).tag(airport) }
-        }.tint(.white)
+        }.tint(Theme.accent)
     }
     private func confirmation(_ flight: Flight) -> some View {
         VStack(alignment: .leading, spacing: 22) {
